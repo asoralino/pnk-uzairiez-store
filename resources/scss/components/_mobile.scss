@@ -1,0 +1,93 @@
+// ========================================
+// MOBILE & TABLET RESPONSIVE
+// ========================================
+
+// Touch-friendly sizing
+@media (max-width: 1024px) {
+    .btn, .nav-link, .topbar-button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    input, select, textarea {
+        font-size: 16px !important; // Prevents iOS zoom
+    }
+}
+
+// Tablet & Mobile
+@media (max-width: 1024px) {
+    html:not([data-menu-size="hidden"]) {
+        .main-nav {
+            margin-left: -$main-nav-width;
+            position: fixed;
+            z-index: 1055;
+            transition: margin-left 0.3s;
+        }
+
+        .page-content {
+            margin-left: 0 !important;
+        }
+
+        .topbar {
+            padding-left: 12px !important;
+        }
+
+        &.sidebar-enable {
+            .main-nav {
+                margin-left: 0;
+            }
+
+            &::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1050;
+            }
+        }
+    }
+}
+
+// Mobile Phones
+@media (max-width: 767px) {
+    .wrapper {
+        .main-nav {
+            width: 280px;
+            min-width: 280px;
+        }
+
+        .page-content {
+            .container-fluid {
+                padding: 12px;
+            }
+        }
+    }
+
+    .row > [class*="col-"] {
+        margin-bottom: 1rem;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    h1 { font-size: 24px !important; }
+    h2 { font-size: 20px !important; }
+    h3 { font-size: 18px !important; }
+}
+
+// iOS Specific
+@supports (-webkit-touch-callout: none) {
+    body {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .topbar {
+        padding-top: max(12px, env(safe-area-inset-top));
+    }
+
+    .main-nav {
+        padding-bottom: max(0px, env(safe-area-inset-bottom));
+    }
+}

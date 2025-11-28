@@ -9,13 +9,22 @@
         "php": "^8.2",
         "barryvdh/laravel-dompdf": "^3.1",
         "intervention/image": "^3.11",
+        "intervention/image-laravel": "^1.5",
+        "irazasyed/telegram-bot-sdk": "^3.15",
+        "khqr-gateway/bakong-khqr-php": "^1.0",
         "laravel/framework": "^12.0",
-        "laravel/sanctum": "^4.2",
-        "laravel/tinker": "^2.10.1"
+        "laravel/sanctum": "^4.0",
+        "laravel/tinker": "^2.10.1",
+        "paypal/rest-api-sdk-php": "^1.6",
+        "predis/predis": "^3.2",
+        "simplesoftwareio/simple-qrcode": "^4.2",
+        "spatie/laravel-image-optimizer": "^1.8",
+        "stripe/stripe-php": "^18.0",
+        "tymon/jwt-auth": "^2.2"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
-        "laravel/pail": "^1.2.2",
+        "laravel/pail": "^1.2",
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.41",
         "mockery/mockery": "^1.6",
@@ -27,7 +36,10 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
-        }
+        },
+        "files": [
+            "app/Helpers/ColorHelper.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {

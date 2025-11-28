@@ -1,0 +1,138 @@
+//
+// app.scss
+//
+
+// ========================================
+// BOOTSTRAP CORE FILES
+// ========================================
+@import "~bootstrap/scss/functions";
+@import "~bootstrap/scss/variables";
+
+// ========================================
+// CUSTOM CONFIG & VARIABLES
+// ========================================
+@import "config/variables";
+@import "config/variables-dark";
+@import "config/variables-custom";
+@import "config/theme-mode";
+
+// ========================================
+// BOOTSTRAP MAIN
+// ========================================
+@import "~bootstrap/scss/bootstrap";
+
+// ========================================
+// STRUCTURE
+// ========================================
+@import "structure/topbar";
+@import "structure/vertical";
+@import "structure/page-title";
+@import "structure/footer";
+
+// ========================================
+// BOOTSTRAP COMPONENTS
+// ========================================
+@import "components/accordion";
+@import "components/alerts";
+@import "components/avatar";
+@import "components/backgrounds";
+@import "components/badge";
+@import "components/breadcrumb";
+@import "components/buttons";
+@import "components/card";
+@import "components/docs";
+@import "components/dropdown";
+@import "components/forms";
+@import "components/helper";
+@import "components/list-group";
+@import "components/modal";
+@import "components/nav";
+@import "components/pagination";
+@import "components/popover";
+@import "components/print";
+@import "components/progress";
+@import "components/reboot";
+@import "components/switch";
+@import "components/tables";
+@import "components/type";
+@import "components/tooltip";
+@import "components/widgets";
+
+// ========================================
+// PLUGINS
+// ========================================
+@import "plugins/simplebar";
+@import "plugins/calendar";
+@import "plugins/choice";
+@import "plugins/dropzone";
+@import "plugins/editors";
+@import "plugins/gridjs";
+@import "plugins/apexcharts";
+@import "plugins/google-map";
+@import "plugins/vector-map";
+@import "plugins/dragula";
+@import "plugins/flatpicker";
+@import "plugins/swiper";
+@import "plugins/sweetalert";
+@import "plugins/prismjs";
+@import "plugins/range-slider";
+@import "plugins/toastify";
+
+// ========================================
+// APP PAGES
+// ========================================
+@import "pages/app-chat";
+@import "pages/app-email";
+@import "pages/app-ecommerce";
+
+// ========================================
+// OTHER PAGES
+// ========================================
+@import "pages/icon-demo";
+@import "pages/authentication";
+@import "pages/pricing";
+@import "pages/timeline";
+//@import "components/mobile";
+
+/* Timeline Styles */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -30px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+}
+
+.timeline-item:before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 12px;
+    bottom: -20px;
+    width: 2px;
+    background: #e9ecef;
+}
+
+.timeline-item:last-child:before {
+    display: none;
+}
+
+.timeline-content {
+    padding-left: 20px;
+}

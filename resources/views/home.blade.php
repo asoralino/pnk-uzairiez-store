@@ -11,13 +11,16 @@
                     Y2K DREAMS
                 </h1>
                 <p class="text-xl md:text-2xl mb-8 text-gray-600 max-w-2xl mx-auto">
-                    Discover the latest in Y2K fashion. From butterfly clips to low-rise jeans, we've got your nostalgic style covered.
+                    Discover the latest in Y2K fashion. From butterfly clips to low-rise jeans, we've got your nostalgic
+                    style covered.
                 </p>
                 <div class="space-x-4">
-                    <a href="{{ route('shop') }}" class="inline-block bg-black text-white font-semibold py-4 px-8 rounded-lg hover:bg-gray-800 transition-colors">
+                    <a href="{{ route('shop') }}"
+                       class="inline-block bg-black text-white font-semibold py-4 px-8 rounded-lg hover:bg-gray-800 transition-colors">
                         SHOP NOW
                     </a>
-                    <a href="{{ route('shop') }}" class="inline-block border-2 border-black text-black font-semibold py-4 px-8 rounded-lg hover:bg-black hover:text-white transition-colors">
+                    <a href="{{ route('shop') }}"
+                       class="inline-block border-2 border-black text-black font-semibold py-4 px-8 rounded-lg hover:bg-black hover:text-white transition-colors">
                         EXPLORE
                     </a>
                 </div>
@@ -197,128 +200,128 @@
     </div>
 
     <script>
-        const { createApp } = Vue;
+        if (typeof Vue !== 'undefined') {
+            const { createApp } = Vue;
 
-        createApp({
-            data() {
-                return {
-                    isLoading: false,
-                    newsletterEmail: '',
-                    isSubscribing: false
-                }
-            },
-            methods: {
-                async handleAddToCart(productId, quantity = 1, size = 'M', color = 'Default') {
-                    if (this.isLoading) return;
+            const homeApp = createApp({
+                data() {
+                    return {
+                        isLoading: false,
+                        newsletterEmail: '',
+                        isSubscribing: false
+                    }
+                },
+                methods: {
+                    async handleAddToCart(productId, quantity = 1, size = 'M', color = 'Default') {
+                        if (this.isLoading) return;
 
-                    console.log('Adding to cart:', { productId, quantity, size, color });
-                    this.isLoading = true;
+                        console.log('Adding to cart:', { productId, quantity, size, color });
+                        this.isLoading = true;
 
-                    try {
-                        const response = await axios.post('/cart/add', {
-                            product_id: productId,
-                            quantity: quantity,
-                            size: size,
-                            color: color
-                        });
+                        try {
+                            const response = await axios.post('/cart/add', {
+                                product_id: productId,
+                                quantity: quantity,
+                                size: size,
+                                color: color
+                            });
 
-                        console.log('Add to cart response:', response.data);
+                            console.log('Add to cart response:', response.data);
 
-                        if (response.data.success) {
-                            // Update global cart store
-                            if (window.cartStore) {
-                                window.cartStore.count = response.data.cart_count || window.cartStore.count + quantity;
+                            if (response.data.success) {
+                                // Update cart count using global function
+                                if (window.updateCartCount) {
+                                    window.updateCartCount();
+                                }
+
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Added to Cart!',
+                                    text: response.data.message,
+                                    timer: 2000,
+                                    showConfirmButton: false,
+                                    toast: true,
+                                    position: 'top-end'
+                                });
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error',
+                                    text: response.data.message || 'Error adding to cart'
+                                });
+                            }
+                        } catch (error) {
+                            console.error('Error adding to cart:', error);
+                            console.error('Error details:', error.response?.data);
+
+                            let errorMessage = 'Failed to add item to cart. Please try again.';
+                            if (error.response?.data?.message) {
+                                errorMessage = error.response.data.message;
                             }
 
-                            // Trigger cart update event
-                            window.dispatchEvent(new CustomEvent('cartUpdated', {
-                                detail: { count: response.data.cart_count }
-                            }));
-
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Added to Cart!',
-                                text: response.data.message,
-                                timer: 2000,
-                                showConfirmButton: false,
-                                toast: true,
-                                position: 'top-end'
-                            });
-                        } else {
                             Swal.fire({
                                 icon: 'error',
                                 title: 'Error',
-                                text: response.data.message || 'Error adding to cart'
+                                text: errorMessage
                             });
+                        } finally {
+                            this.isLoading = false;
                         }
-                    } catch (error) {
-                        console.error('Error adding to cart:', error);
-                        console.error('Error details:', error.response?.data);
+                    },
 
-                        let errorMessage = 'Failed to add item to cart. Please try again.';
-                        if (error.response?.data?.message) {
-                            errorMessage = error.response.data.message;
+                    async subscribeNewsletter() {
+                        if (!this.newsletterEmail) {
+                            Swal.fire({
+                                icon: 'warning',
+                                title: 'Email Required',
+                                text: 'Please enter your email address'
+                            });
+                            return;
                         }
 
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: errorMessage
-                        });
-                    } finally {
-                        this.isLoading = false;
+                        if (!this.validateEmail(this.newsletterEmail)) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Invalid Email',
+                                text: 'Please enter a valid email address'
+                            });
+                            return;
+                        }
+
+                        this.isSubscribing = true;
+
+                        try {
+                            await new Promise(resolve => setTimeout(resolve, 1000));
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Subscribed!',
+                                text: 'Thank you for subscribing to our newsletter!',
+                                timer: 2000,
+                                showConfirmButton: false
+                            });
+
+                            this.newsletterEmail = '';
+                        } catch (error) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Subscription Failed',
+                                text: 'Please try again later'
+                            });
+                        } finally {
+                            this.isSubscribing = false;
+                        }
+                    },
+
+                    validateEmail(email) {
+                        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        return re.test(email);
                     }
-                },
-
-                async subscribeNewsletter() {
-                    if (!this.newsletterEmail) {
-                        Swal.fire({
-                            icon: 'warning',
-                            title: 'Email Required',
-                            text: 'Please enter your email address'
-                        });
-                        return;
-                    }
-
-                    if (!this.validateEmail(this.newsletterEmail)) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Invalid Email',
-                            text: 'Please enter a valid email address'
-                        });
-                        return;
-                    }
-
-                    this.isSubscribing = true;
-
-                    try {
-                        await new Promise(resolve => setTimeout(resolve, 1000));
-
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Subscribed!',
-                            text: 'Thank you for subscribing to our newsletter!',
-                            timer: 2000,
-                            showConfirmButton: false
-                        });
-
-                        this.newsletterEmail = '';
-                    } catch (error) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Subscription Failed',
-                            text: 'Please try again later'
-                        });
-                    } finally {
-                        this.isSubscribing = false;
-                    }
-                },
-
-                validateEmail(email) {
-                    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                    return re.test(email);
                 }
-            }
-        }).mount('#home-app');
+            });
+
+            homeApp.mount('#home-app');
+            window.vueApps['home-app'] = homeApp;
+        }
     </script>
 @endsection

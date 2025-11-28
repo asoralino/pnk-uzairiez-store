@@ -21,7 +21,8 @@
                             <!-- Category Filter -->
                             <div class="mb-6">
                                 <label class="block text-gray-700 font-semibold mb-3">Category</label>
-                                <select name="category" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 focus:border-black focus:outline-none">
+                                <select name="category"
+                                        class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 focus:border-black focus:outline-none">
                                     <option value="">All Categories</option>
                                     @forelse($categories as $category)
                                         <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
@@ -37,9 +38,11 @@
                             <div class="mb-6">
                                 <label class="block text-gray-700 font-semibold mb-3">Price Range</label>
                                 <div class="flex gap-2">
-                                    <input type="number" name="min_price" placeholder="Min" value="{{ request('min_price') }}"
+                                    <input type="number" name="min_price" placeholder="Min"
+                                           value="{{ request('min_price') }}"
                                            class="w-1/2 bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 focus:border-black focus:outline-none">
-                                    <input type="number" name="max_price" placeholder="Max" value="{{ request('max_price') }}"
+                                    <input type="number" name="max_price" placeholder="Max"
+                                           value="{{ request('max_price') }}"
                                            class="w-1/2 bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 focus:border-black focus:outline-none">
                                 </div>
                             </div>
@@ -47,15 +50,23 @@
                             <!-- Sort -->
                             <div class="mb-6">
                                 <label class="block text-gray-700 font-semibold mb-3">Sort By</label>
-                                <select name="sort" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 focus:border-black focus:outline-none">
+                                <select name="sort"
+                                        class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 focus:border-black focus:outline-none">
                                     <option value="">Default</option>
-                                    <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>Price: Low to High</option>
-                                    <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>Price: High to Low</option>
-                                    <option value="newest" {{ request('sort') == 'newest' ? 'selected' : '' }}>Newest First</option>
+                                    <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>
+                                        Price: Low to High
+                                    </option>
+                                    <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>
+                                        Price: High to Low
+                                    </option>
+                                    <option value="newest" {{ request('sort') == 'newest' ? 'selected' : '' }}>Newest
+                                        First
+                                    </option>
                                 </select>
                             </div>
 
-                            <button type="submit" class="w-full bg-black text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition-colors">
+                            <button type="submit"
+                                    class="w-full bg-black text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition-colors">
                                 APPLY FILTERS
                             </button>
                         </form>
@@ -73,10 +84,14 @@
                             @endif
                         </p>
                         <div class="flex gap-2">
-                            <button @click="viewMode = 'grid'" :class="viewMode === 'grid' ? 'text-black' : 'text-gray-400'" class="p-2 hover:text-black transition-colors">
+                            <button @click="viewMode = 'grid'"
+                                    :class="viewMode === 'grid' ? 'text-black' : 'text-gray-400'"
+                                    class="p-2 hover:text-black transition-colors">
                                 <i class="fas fa-th-large"></i>
                             </button>
-                            <button @click="viewMode = 'list'" :class="viewMode === 'list' ? 'text-black' : 'text-gray-400'" class="p-2 hover:text-black transition-colors">
+                            <button @click="viewMode = 'list'"
+                                    :class="viewMode === 'list' ? 'text-black' : 'text-gray-400'"
+                                    class="p-2 hover:text-black transition-colors">
                                 <i class="fas fa-list"></i>
                             </button>
                         </div>
@@ -173,8 +188,10 @@
                                 <div class="bg-gray-50 border border-gray-200 rounded-lg p-12">
                                     <i class="fas fa-search text-6xl text-gray-400 mb-6"></i>
                                     <h3 class="text-2xl font-bold text-gray-600 mb-4">No Products Found</h3>
-                                    <p class="text-gray-500 mb-6">We couldn't find any products matching your criteria.</p>
-                                    <a href="{{ route('shop') }}" class="bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors">
+                                    <p class="text-gray-500 mb-6">We couldn't find any products matching your
+                                        criteria.</p>
+                                    <a href="{{ route('shop') }}"
+                                       class="bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors">
                                         Clear Filters
                                     </a>
                                 </div>
@@ -257,8 +274,10 @@
                                 <div class="bg-gray-50 border border-gray-200 rounded-lg p-12">
                                     <i class="fas fa-search text-6xl text-gray-400 mb-6"></i>
                                     <h3 class="text-2xl font-bold text-gray-600 mb-4">No Products Found</h3>
-                                    <p class="text-gray-500 mb-6">We couldn't find any products matching your criteria.</p>
-                                    <a href="{{ route('shop') }}" class="bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors">
+                                    <p class="text-gray-500 mb-6">We couldn't find any products matching your
+                                        criteria.</p>
+                                    <a href="{{ route('shop') }}"
+                                       class="bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors">
                                         Clear Filters
                                     </a>
                                 </div>
@@ -275,7 +294,8 @@
                                     @if ($products->onFirstPage())
                                         <span class="px-4 py-2 text-gray-400 bg-gray-100 rounded-lg cursor-not-allowed">Previous</span>
                                     @else
-                                        <a href="{{ $products->previousPageUrl() }}" class="px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">Previous</a>
+                                        <a href="{{ $products->previousPageUrl() }}"
+                                           class="px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">Previous</a>
                                     @endif
 
                                     {{-- Page Numbers --}}
@@ -283,13 +303,15 @@
                                         @if ($page == $products->currentPage())
                                             <span class="px-4 py-2 text-white bg-black rounded-lg">{{ $page }}</span>
                                         @else
-                                            <a href="{{ $url }}" class="px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">{{ $page }}</a>
+                                            <a href="{{ $url }}"
+                                               class="px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">{{ $page }}</a>
                                         @endif
                                     @endforeach
 
                                     {{-- Next Page Link --}}
                                     @if ($products->hasMorePages())
-                                        <a href="{{ $products->nextPageUrl() }}" class="px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">Next</a>
+                                        <a href="{{ $products->nextPageUrl() }}"
+                                           class="px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">Next</a>
                                     @else
                                         <span class="px-4 py-2 text-gray-400 bg-gray-100 rounded-lg cursor-not-allowed">Next</span>
                                     @endif
@@ -303,79 +325,79 @@
     </div>
 
     <script>
-        const { createApp } = Vue;
+        if (typeof Vue !== 'undefined') {
+            const { createApp } = Vue;
 
-        createApp({
-            data() {
-                return {
-                    viewMode: 'grid',
-                    isLoading: false
-                }
-            },
-            methods: {
-                async handleAddToCart(productId, quantity = 1, size = 'M', color = 'Default') {
-                    if (this.isLoading) return;
+            const shopApp = createApp({
+                data() {
+                    return {
+                        viewMode: 'grid',
+                        isLoading: false
+                    }
+                },
+                methods: {
+                    async handleAddToCart(productId, quantity = 1, size = 'M', color = 'Default') {
+                        if (this.isLoading) return;
 
-                    console.log('Adding to cart from shop:', { productId, quantity, size, color });
-                    this.isLoading = true;
+                        console.log('Adding to cart from shop:', { productId, quantity, size, color });
+                        this.isLoading = true;
 
-                    try {
-                        const response = await axios.post('/cart/add', {
-                            product_id: productId,
-                            quantity: quantity,
-                            size: size,
-                            color: color
-                        });
+                        try {
+                            const response = await axios.post('/cart/add', {
+                                product_id: productId,
+                                quantity: quantity,
+                                size: size,
+                                color: color
+                            });
 
-                        console.log('Add to cart response:', response.data);
+                            console.log('Add to cart response:', response.data);
 
-                        if (response.data.success) {
-                            // Update global cart store
-                            if (window.cartStore) {
-                                window.cartStore.count = response.data.cart_count || window.cartStore.count + quantity;
+                            if (response.data.success) {
+                                // Update cart count using global function
+                                if (window.updateCartCount) {
+                                    window.updateCartCount();
+                                }
+
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Added to Cart!',
+                                    text: response.data.message,
+                                    timer: 2000,
+                                    showConfirmButton: false,
+                                    toast: true,
+                                    position: 'top-end'
+                                });
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error',
+                                    text: response.data.message || 'Error adding to cart'
+                                });
+                            }
+                        } catch (error) {
+                            console.error('Error adding to cart:', error);
+                            console.error('Error details:', error.response?.data);
+
+                            let errorMessage = 'Failed to add item to cart. Please try again.';
+                            if (error.response?.data?.message) {
+                                errorMessage = error.response.data.message;
                             }
 
-                            // Trigger cart update event
-                            window.dispatchEvent(new CustomEvent('cartUpdated', {
-                                detail: { count: response.data.cart_count }
-                            }));
-
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Added to Cart!',
-                                text: response.data.message,
-                                timer: 2000,
-                                showConfirmButton: false,
-                                toast: true,
-                                position: 'top-end'
-                            });
-                        } else {
                             Swal.fire({
                                 icon: 'error',
                                 title: 'Error',
-                                text: response.data.message || 'Error adding to cart'
+                                text: errorMessage
                             });
+                        } finally {
+                            this.isLoading = false;
                         }
-                    } catch (error) {
-                        console.error('Error adding to cart:', error);
-                        console.error('Error details:', error.response?.data);
-
-                        let errorMessage = 'Failed to add item to cart. Please try again.';
-                        if (error.response?.data?.message) {
-                            errorMessage = error.response.data.message;
-                        }
-
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: errorMessage
-                        });
-                    } finally {
-                        this.isLoading = false;
                     }
                 }
-            }
-        }).mount('#shop-app');
+            });
+
+            shopApp.mount('#shop-app');
+            window.vueApps['shop-app'] = shopApp;
+        }
     </script>
 
     <style>

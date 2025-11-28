@@ -6,8 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Models\Order;
-use App\Models\Product;
 use App\Models\Wishlist;
+use App\Http\Controllers\CheckoutController; // ✅ Add this import
 
 class ProfileController extends Controller
 {
@@ -15,16 +15,13 @@ class ProfileController extends Controller
     {
         try {
             $user = Auth::user();
-
             $totalOrders = Order::where('user_id', $user->id)->count();
             $wishlistCount = Wishlist::where('user_id', $user->id)->count();
-
             $recentOrders = Order::where('user_id', $user->id)
                 ->with(['items.product', 'items.product.category'])
                 ->orderBy('created_at', 'desc')
                 ->take(3)
                 ->get();
-
             $totalSpent = Order::where('user_id', $user->id)
                 ->where('status', '!=', 'cancelled')
                 ->sum('total_amount');
@@ -32,8 +29,6 @@ class ProfileController extends Controller
             return view('profile.dashboard', compact('totalOrders', 'wishlistCount', 'recentOrders', 'totalSpent'));
         } catch (\Exception $e) {
             \Log::error('Profile dashboard error: ' . $e->getMessage());
-
-            // Fallback with default values
             return view('profile.dashboard', [
                 'totalOrders' => 0,
                 'wishlistCount' => 0,
@@ -43,28 +38,64 @@ class ProfileController extends Controller
         }
     }
 
-    public function orders()
+    public function orders(Request $request)
     {
         try {
-            $orders = Order::where('user_id', Auth::id())
-                ->with(['items.product', 'items.product.category'])
-                ->orderBy('created_at', 'desc')
-                ->paginate(10);
+            $query = Order::where('user_id', Auth::id())
+                ->with(['orderItems.product', 'orderItems.product.category'])
+                ->withCount('orderItems');
+
+            if ($request->has('status') && $request->status != '') {
+                $query->where('status', $request->status);
+            }
+
+            $orders = $query->orderBy('created_at', 'desc')->paginate(10);
+
+            if ($request->wantsJson() || $request->ajax()) {
+                return response()->json([
+                    'orders' => $orders,
+                    'pagination' => [
+                        'current_page' => $orders->currentPage(),
+                        'last_page' => $orders->lastPage(),
+                        'per_page' => $orders->perPage(),
+                        'total' => $orders->total()
+                    ]
+                ]);
+            }
 
             return view('profile.orders', compact('orders'));
         } catch (\Exception $e) {
             \Log::error('Profile orders error: ' . $e->getMessage());
-
-            return view('profile.orders', [
-                'orders' => collect()->paginate(10)
-            ]);
+            if ($request->wantsJson()) {
+                return response()->json(['error' => 'Failed to load orders'], 500);
+            }
+            return view('profile.orders', ['orders' => collect([])]);
         }
     }
 
+    public function destroyOrder($id)
+    {
+        try {
+            $order = Order::where('user_id', Auth::id())->where('id', $id)->firstOrFail();
+            if ($order->status !== 'pending') {
+                return response()->json(['message' => 'Only pending orders can be cancelled.'], 403);
+            }
+
+            $order->update(['status' => 'cancelled']);
+            $order->delete();
+            return response()->json(['message' => 'Order cancelled and deleted successfully.']);
+        } catch (\Exception $e) {
+            \Log::error('Order deletion error: ' . $e->getMessage());
+            return response()->json(['message' => 'Failed to delete order.'], 500);
+        }
+    }
+
+    // ✅ UPDATED: Add cities array
     public function address()
     {
         $user = Auth::user();
-        return view('profile.address', compact('user'));
+        $cities = CheckoutController::getCambodiaCities(); // ✅ Get cities from CheckoutController
+        return view('profile.address', compact('user', 'cities'));
     }
 
     public function updateAddress(Request $request)
@@ -96,7 +127,6 @@ class ProfileController extends Controller
     public function updateAccount(Request $request)
     {
         $user = Auth::user();
-
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
@@ -123,16 +153,16 @@ class ProfileController extends Controller
     {
         try {
             $wishlistItems = Wishlist::where('user_id', Auth::id())
-                ->with(['product.category'])
+                ->with([
+                    'product.primaryImage',
+                    'product.images',
+                    'product.category'
+                ])
                 ->get();
-
             return view('profile.wishlist', compact('wishlistItems'));
         } catch (\Exception $e) {
-            \Log::error('Profile wishlist error: ' . $e->getMessage());
-
-            return view('profile.wishlist', [
-                'wishlistItems' => collect([])
-            ]);
+            \Log::error('Wishlist error: ' . $e->getMessage());
+            return view('profile.wishlist', ['wishlistItems' => collect([])]);
         }
     }
 
@@ -151,7 +181,6 @@ class ProfileController extends Controller
                 'user_id' => Auth::id(),
                 'product_id' => $request->product_id
             ]);
-
             return response()->json(['success' => true, 'message' => 'Added to wishlist!']);
         }
 
@@ -163,7 +192,6 @@ class ProfileController extends Controller
         Wishlist::where('user_id', Auth::id())
             ->where('product_id', $id)
             ->delete();
-
         return redirect()->route('profile.wishlist')->with('success', 'Removed from wishlist!');
     }
 }

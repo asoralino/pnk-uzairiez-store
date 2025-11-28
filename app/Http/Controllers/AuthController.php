@@ -2,18 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use App\Models\User;
 
 class AuthController extends Controller
 {
     public function showLogin()
     {
-        if (Auth::check()) {
+        // ✅ Use 'web' guard explicitly
+        if (Auth::guard('web')->check()) {
             return redirect('/');
         }
+
         return view('auth.login');
     }
 
@@ -24,9 +27,8 @@ class AuthController extends Controller
             'password' => 'required'
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
-            $request->session()->regenerate();
-
+        // ✅ CRITICAL: Use 'web' guard explicitly
+        if (Auth::guard('web')->attempt($credentials, $request->boolean('remember'))) {
             return redirect()->intended('/')->with('success', 'Welcome back!');
         }
 
@@ -37,9 +39,11 @@ class AuthController extends Controller
 
     public function showRegister()
     {
-        if (Auth::check()) {
+        // ✅ Use 'web' guard explicitly
+        if (Auth::guard('web')->check()) {
             return redirect('/');
         }
+
         return view('auth.register');
     }
 
@@ -57,15 +61,19 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        Auth::login($user);
+        // ✅ CRITICAL: Use 'web' guard explicitly
+        Auth::guard('web')->login($user);
 
         return redirect('/')->with('success', 'Account created successfully!');
     }
 
     public function logout(Request $request)
     {
-        Auth::logout();
-        $request->session()->invalidate();
+        // ✅ CRITICAL FIX: ONLY logout from 'web' guard
+        // DO NOT call $request->session()->invalidate() - it logs out ALL guards!
+        Auth::guard('web')->logout();
+
+        // ✅ Only regenerate token, don't invalidate entire session
         $request->session()->regenerateToken();
 
         return redirect('/')->with('success', 'Logged out successfully!');
